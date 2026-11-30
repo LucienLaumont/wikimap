@@ -18,6 +18,10 @@ Contact : [laumontlucien@gmail.com](mailto:laumontlucien@gmail.com) (questions, 
 Aucun identifiant de joueur n'est publié : le site ne contient que des titres de cartes et des
 compteurs.
 
+La carte est un **instantané** de la période affichée en pied de page (ventes du 20 avril au
+27 septembre 2026). Les données ne sont plus mises à jour : l'accès en lot à l'historique des
+enchères a été fermé côté WikiMasters fin septembre 2026.
+
 ## Méthode
 
 1. **Achats retenus** (`pipeline/buyers.py`) : on écarte les achats qui ne disent rien des goûts
