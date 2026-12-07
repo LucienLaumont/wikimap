@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wikimap.dev/sitemap.xml
+Sitemap: https://panoramap.dev/wikimap/sitemap.xml
