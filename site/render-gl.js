@@ -77,7 +77,9 @@ void main() {
   int fl = int(A.w);
   float r = P.z * max(uCam.z, uKMin), R = r;
   if ((fl & 1) == 0 || (uPass == 0 && (fl & 2) == 0) || (uPass == 1 && (r < 2.5 || P.w < uGlowMin))) { gl_Position = OFF; return; }
-  if (uPass == 0) R = max(r * 2.6, 7.0); else if (uPass == 1) R = r * 2.4;
+  // zone de groupe : 2,6 fois le rayon, sans dépasser le rond de plus de 16 px (les très grosses cartes
+  // feraient sinon de grands disques sombres)
+  if (uPass == 0) R = max(min(r * 2.6, r + 16.0), 7.0); else if (uPass == 1) R = r * 2.4;
   vec2 c = toScreen(P.xy);
   float m = R + 1.5 / uScale;
   if (c.x + m < -50.0 || c.y + m < -50.0 || c.x - m > uView.x + 50.0 || c.y - m > uView.y + 50.0) { gl_Position = OFF; return; }
@@ -201,7 +203,7 @@ void main() { o = texture(uTex, vUV) * uAlpha; }`;
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
         common(edge, cam, dpr, o.kMin);
         drawEdges(intraE, o, 0, o.edge, o.intraAlpha, 0.5, 0, o.intraSeg, 3); // sous 3 px, perdus sous les zones
-        if (o.showInter) drawEdges(interE, o, 1, o.edge, o.linkAlpha, 0.5, 2.5, o.interSeg);
+        if (o.showInter) drawEdges(interE, o, 1, o.edge, o.linkAlpha, 0.7, 3, o.interSeg);
         // zones : disques opaques sur le calque, puis posés en transparence
         gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, zw, zh); gl.clear(gl.COLOR_BUFFER_BIT);
         common(node, cam, zoneRes, o.kMin);

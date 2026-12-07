@@ -1,47 +1,48 @@
-/* Identité : tableau de bord numérique, sobre. Fond vert-noir (sombre) ou gris-vert pâle (clair), blocs
-   nets à crochets d'angle, police Sora, étiquettes de rareté aux couleurs des cartes du jeu. */
+/* Identité commune des cartes PanoraMap (reprise de DeezerMap, voir DESIGN.md du dépôt panoramap) : tableau de
+   bord numérique, sobre. Fond noir bleuté (sombre) ou gris pâle (clair), blocs nets à crochets d'angle, police
+   Sora. Propre à WikiMap : l'accent vert et les étiquettes de rareté aux couleurs des cartes du jeu. */
 :root {
-  --bg: #edf1f0;
-  --sf: #f8faf9;
-  --sf2: #e4eae8;
-  --line: #cbd6d3;
-  --line2: #97aba7;
-  --ink: #0b1614;
-  --muted: #4a5d59;
-  --dim: #7d8f8b;
+  --bg: #eff0f4;
+  --sf: #fafafc;
+  --sf2: #e6e7ee;
+  --line: #cfd1dc;
+  --line2: #9c9fb3;
+  --ink: #12121c;
+  --muted: #545670;
+  --dim: #8587a0;
   --accent: #0a8f78;
   --accent-ink: #ffffff;
   --accent-soft: rgba(10, 143, 120, 0.12);
-  --shadow: rgba(11, 22, 20, 0.12);
-  --edge: 10, 40, 36; --edge-alpha: 0.08;
-  --grat: 10, 60, 54; --grat-alpha: 0.1;
+  --shadow: rgba(18, 18, 28, 0.12);
+  --edge: 30, 30, 60; --edge-alpha: 0.07;
+  --grat: 40, 40, 90; --grat-alpha: 0.08;
   --glow: 0;
-  --group-s: 58%; --group-l: 44%; --group-text-l: 30%; --zone-alpha: 0.11; --link-alpha: 0.28; --group-small: #aab5b2;
+  --group-s: 58%; --group-l: 44%; --group-text-l: 30%; --zone-alpha: 0.11; --link-alpha: 0.14; --group-small: #aeb0bf;
   --r-L: #b8900f; --r-UR: #e07b12; --r-SR: #d44d88; --r-R: #7e62b3; --r-PC: #4f87c4; --r-C: #3f9c74;
-  --font-display: "Outfit", "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* noms de groupes sur la carte : graisse, et contour couleur du fond (px) qui les détache des points */
+  /* noms de cartes sur la carte : contour couleur du fond (px) qui les détache des points */
   --label-weight: 400; --label-halo: 2;
   --top-h: 56px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #070b0c; --sf: #0b1112; --sf2: #111a1b; --line: #1b2827; --line2: #2d413e;
-    --ink: #d9ece8; --muted: #86a09b; --dim: #51645f;
+    --bg: #08090d; --sf: #0d0e14; --sf2: #14151d; --line: #1f2130; --line2: #353850;
+    --ink: #e4e4f0; --muted: #9496b0; --dim: #5a5c75;
     --accent: #3ddbb6; --accent-ink: #04110d; --accent-soft: rgba(61, 219, 182, 0.12); --shadow: rgba(0, 0, 0, 0.45);
-    --edge: 150, 230, 215; --edge-alpha: 0.055; --grat: 110, 210, 190; --grat-alpha: 0.075; --glow: 0.14;
-    --group-s: 62%; --group-l: 60%; --group-text-l: 74%; --zone-alpha: 0.12; --link-alpha: 0.3; --group-small: #34413f;
+    --edge: 200, 200, 240; --edge-alpha: 0.06; --grat: 170, 170, 230; --grat-alpha: 0.06; --glow: 0;
+    --group-s: 64%; --group-l: 62%; --group-text-l: 76%; --zone-alpha: 0.12; --link-alpha: 0.16; --group-small: #3a3c50;
     --r-L: #e2c046; --r-UR: #fa9931; --r-SR: #ed6fa3; --r-R: #b49be0; --r-PC: #9cc4ee; --r-C: #a6ecc9;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #070b0c; --sf: #0b1112; --sf2: #111a1b; --line: #1b2827; --line2: #2d413e;
-  --ink: #d9ece8; --muted: #86a09b; --dim: #51645f;
+  --bg: #08090d; --sf: #0d0e14; --sf2: #14151d; --line: #1f2130; --line2: #353850;
+  --ink: #e4e4f0; --muted: #9496b0; --dim: #5a5c75;
   --accent: #3ddbb6; --accent-ink: #04110d; --accent-soft: rgba(61, 219, 182, 0.12); --shadow: rgba(0, 0, 0, 0.45);
-  --edge: 150, 230, 215; --edge-alpha: 0.055; --grat: 110, 210, 190; --grat-alpha: 0.075; --glow: 0.14;
-  --group-s: 62%; --group-l: 60%; --group-text-l: 74%; --zone-alpha: 0.12; --link-alpha: 0.3; --group-small: #34413f;
+  --edge: 200, 200, 240; --edge-alpha: 0.06; --grat: 170, 170, 230; --grat-alpha: 0.06; --glow: 0;
+  --group-s: 64%; --group-l: 62%; --group-text-l: 76%; --zone-alpha: 0.12; --link-alpha: 0.16; --group-small: #3a3c50;
   --r-L: #e2c046; --r-UR: #fa9931; --r-SR: #ed6fa3; --r-R: #b49be0; --r-PC: #9cc4ee; --r-C: #a6ecc9;
 }
 
@@ -72,11 +73,12 @@ button, input { font: inherit; color: inherit; }
 .tk.c { bottom: -1px; left: -1px; border-bottom-width: 1px; border-left-width: 1px; }
 .tk.d { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
 
-/* étiquettes de rareté : couleurs des cartes du jeu, texte dans une teinte foncée de la même couleur */
-.rt { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 20px; padding: 0 7px; box-sizing: border-box; border-radius: 5px;
+/* étiquettes de rareté : couleurs des cartes du jeu, texte dans une teinte foncée de la même couleur ; largeur
+   fixe, pour que les colonnes des listes s'alignent */
+.rt { display: inline-flex; align-items: center; justify-content: center; width: 30px; white-space: nowrap; height: 20px; padding: 0; box-sizing: border-box; border-radius: 5px;
   font-weight: 800; font-size: 11px; letter-spacing: 0.02em; line-height: 1; color: var(--t, #10201c); background: var(--g, var(--sf2)); flex: none;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.12); }
-.rt.lg { height: 26px; min-width: 38px; font-size: 13px; padding: 0 10px; border-radius: 6px; }
+.rt.lg { height: 26px; width: 42px; font-size: 13px; border-radius: 6px; }
 .rt.L { --g: linear-gradient(135deg, #f7e07a 0%, #d9b53e 38%, #a8780f 72%, #e8c95a 100%); --t: #3a2900; }
 .rt.UR { --g: linear-gradient(135deg, #ffc187, #fa9931); --t: #4a2200; }
 .rt.SR { --g: linear-gradient(135deg, #f9b6d2, #ed6fa3); --t: #4d0f2c; }
@@ -109,7 +111,9 @@ button, input { font: inherit; color: inherit; }
 #sugg li { padding: 7px 8px; cursor: pointer; display: flex; gap: 10px; align-items: center; }
 #sugg li[aria-selected="true"], #sugg li:hover { background: var(--accent-soft); }
 #sugg .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#sugg .n { font-size: 11px; color: var(--muted); flex: none; }
+/* colonne de droite : 70 px au moins (les « 75 acheteurs » s'alignent), plus si le texte l'exige (« groupe · 29 cartes ») ;
+   c'est alors le nom qui se raccourcit */
+#sugg .n { font-size: 11px; color: var(--muted); flex: none; min-width: 70px; text-align: left; white-space: nowrap; }
 
 .btn-theme { width: 34px; padding: 0; justify-content: center; }
 .btn-theme svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
@@ -159,13 +163,13 @@ button, input { font: inherit; color: inherit; }
 .seg button { height: 30px; border: 0; background: var(--sf); color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 /* lignes de rareté : étiquette, part des cartes, nombre, case */
-.rrow { display: grid; grid-template-columns: 34px minmax(0, 1fr) 52px 12px; align-items: center; gap: 10px; width: 100%; height: 30px; padding: 0 4px;
+.rrow { display: grid; grid-template-columns: 30px minmax(0, 1fr) 44px 12px; align-items: center; gap: 10px; width: 100%; height: 30px; padding: 0 4px;
   border: 0; background: none; cursor: pointer; text-align: left; }
 .rrow:hover { background: var(--sf2); }
 .rrow[aria-pressed="false"] { opacity: 0.4; }
 .rrow .bar { height: 4px; background: var(--line); }
 .rrow .bar i { display: block; height: 100%; background: var(--muted); }
-.rrow .n { text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
+.rrow .n { text-align: left; font-size: 12px; font-variant-numeric: tabular-nums; }
 .box { width: 12px; height: 12px; box-sizing: border-box; border: 1px solid var(--line2); display: grid; place-items: center; }
 .box::after { content: ""; width: 6px; height: 6px; background: var(--accent); }
 .rrow[aria-pressed="false"] .box::after { display: none; }
@@ -176,8 +180,12 @@ button, input { font: inherit; color: inherit; }
 #close { position: absolute; top: 6px; right: 8px; z-index: 1; }
 #share { position: absolute; top: 7px; right: 42px; z-index: 1; gap: 6px; }
 #share svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+/* en-tête de la fiche carte : le titre et son étiquette de rareté dessous ; Wikipédia en haut à droite */
+.card-head { align-items: flex-start; gap: 14px; }
+.card-head .who { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.card-head .btn { align-self: flex-start; }
 /* symbole des wikibidous après le prix */
-.coin { width: 0.92em; height: 0.92em; margin-left: 6px; vertical-align: -0.12em; color: var(--accent); }
+.coin { width: 0.8em; height: 0.8em; margin-left: 6px; vertical-align: -0.06em; color: var(--accent); }
 .coin circle { fill: none; stroke: currentColor; stroke-width: 1.9; }
 .coin path { fill: currentColor; }
 .gstrip { height: 3px; background: var(--gcol, var(--line)); flex: none; }
@@ -187,22 +195,48 @@ button, input { font: inherit; color: inherit; }
 #detail h2 { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
 #detail .cat { color: var(--muted); margin: 0; }
 .kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--line); border-bottom: 1px solid var(--line); flex: none; }
-.kpi div { background: var(--sf); padding: 9px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.kpi dt { letter-spacing: 0.05em; }
+.kpi > div { background: var(--sf); padding: 9px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kpi dt { letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kpi dd { margin: 0; font-weight: 600; font-size: 20px; }
+.kpi-2, .kpi-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* fiche carte : les deux cases du haut ont le même gabarit, aligné ligne par ligne : intitulé, valeur en grand
+   (hauteur fixe), petit graphique (hauteur fixe, posé sur la même ligne de base) */
+.kpi-2 > div { gap: 4px; padding-bottom: 12px; }
+.kpi-2 dd { display: flex; flex-direction: column; gap: 8px; }
+.kpi-2 .val { display: flex; align-items: baseline; gap: 8px; height: 30px; font-size: 26px; line-height: 30px; white-space: nowrap; }
+.kpi-2 .val .ord { font-size: 0.5em; vertical-align: super; line-height: 0; margin-left: 1px; }
+.kpi-2 .val .cap { font-size: 9.5px; line-height: 1; }
+.viz { display: flex; align-items: flex-end; gap: 1px; height: 22px; }
+/* « Dans son groupe » : une barre par carte du groupe (ou par tranche, pour un grand groupe), de la plus achetée
+   à la moins achetée (hauteur : acheteurs) */
+.viz i { flex: 1 1 0; min-width: 1px; max-width: 10px; background: var(--line2); cursor: pointer; }
+.viz i:hover { background: var(--muted); }
+.viz i.me { background: var(--gcol, var(--accent)); cursor: default; }
+/* « Acheteurs » : jauge du seuil de la carte (50) à la carte la plus achetée, repère à la médiane */
+.gauge { position: relative; flex: 1; height: 6px; background: var(--line); }
+.gauge b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--gcol, var(--accent)); }
+.gauge s { position: absolute; top: -4px; bottom: -4px; width: 1px; background: var(--line2); }
 .grp-btn { display: flex; align-items: center; gap: 10px; width: 100%; height: 38px; padding: 0 12px; border: 0; background: var(--sf2); text-align: left; cursor: pointer; }
 .grp-btn:hover { background: var(--accent-soft); }
 .grp-btn .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .grp-btn .arr { color: var(--accent); }
 .rbar { display: flex; height: 6px; gap: 1px; }
 .body { overflow-y: auto; min-height: 0; }
-.list-title { display: flex; justify-content: space-between; margin: 0; padding: 12px 14px 4px; }
+.list-title { display: grid; grid-template-columns: var(--cols, minmax(0, 1fr) auto); gap: 10px; align-items: end; margin: 0; padding: 12px 14px 4px; }
+.list-title > :first-child { grid-row: 1; grid-column: 1 / 3; }
+.list-title > :last-child:not(:first-child) { grid-row: 1; grid-column: -2 / -1; }
+/* colonnes : pastille ou étiquette, nom, force (5 cases), nombre */
+.c-nb { --cols: 30px minmax(0, 1fr) 43px 26px; }
+.c-nb.list-title > :last-child { grid-column: 2 / -1; justify-self: end; } /* intitulé plus large que les cases */
+.c-glinked { --cols: 10px minmax(0, 1fr) 43px 30px; }
+.c-gcards { --cols: 30px minmax(0, 1fr) 43px 26px; }
+.c-gcards.list-title > :last-child { grid-column: 2 / -1; justify-self: end; }
 ul.list { list-style: none; margin: 0; padding: 0 0 8px; }
-ul.list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 10px; align-items: center; min-height: 31px; padding: 0 14px; cursor: pointer; }
+ul.list li { display: grid; grid-template-columns: var(--cols, auto minmax(0, 1fr) auto auto); gap: 10px; align-items: center; min-height: 31px; padding: 0 14px; cursor: pointer; }
 ul.list li:hover { background: var(--sf2); }
 ul.list li.empty { cursor: default; color: var(--muted); grid-template-columns: 1fr; }
 ul.list .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-ul.list .m { font-size: 11.5px; color: var(--muted); text-align: right; }
+ul.list .m { font-size: 11.5px; color: var(--muted); text-align: right; white-space: nowrap; }
 .sq { display: flex; gap: 2px; }
 .sq i { width: 7px; height: 7px; background: var(--line); }
 .sq i.on { background: var(--accent); }
@@ -214,7 +248,7 @@ ul.list .m { font-size: 11.5px; color: var(--muted); text-align: right; }
 .zoom svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 
 #tip { position: fixed; pointer-events: none; display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: var(--sf);
-  border: 1px solid var(--line2); border-left: 2px solid var(--accent); max-width: 300px; z-index: 40; box-shadow: 0 8px 20px var(--shadow); }
+  border: 1px solid var(--line2); border-left: 3px solid var(--gcol, var(--accent)); max-width: 300px; z-index: 40; box-shadow: 0 8px 20px var(--shadow); }
 #tip b { font-weight: 600; }
 #tip span { color: var(--muted); font-size: 11px; }
 
@@ -235,48 +269,93 @@ dialog h2 { margin: 0 0 16px; padding: 0 36px 14px 0; border-bottom: 1px solid v
 .glyph i.small { width: 6px; height: 6px; opacity: 0.6; }
 .glyph i.big { width: 16px; height: 16px; }
 .glyph i.c1 { background: hsl(20, var(--group-s), var(--group-l)); } .glyph i.c2 { background: hsl(157, var(--group-s), var(--group-l)); } .glyph i.c3 { background: hsl(294, var(--group-s), var(--group-l)); }
+.glyph i.ring { width: 14px; height: 14px; box-sizing: border-box; background: hsl(157, var(--group-s), var(--group-l)); border: 3px solid var(--r-L); }
 .glyph i.g-far { width: 36px; height: 12px; border-radius: 0; background:
   radial-gradient(circle at 5px 6px, var(--r-PC) 4px, transparent 4.5px), radial-gradient(circle at 31px 6px, var(--r-UR) 4px, transparent 4.5px),
   linear-gradient(90deg, transparent 12px, var(--muted) 12px, var(--muted) 14px, transparent 14px, transparent 17px, var(--muted) 17px, var(--muted) 19px, transparent 19px, transparent 22px, var(--muted) 22px, var(--muted) 24px, transparent 24px) center / 100% 2px no-repeat; }
 .dlg-foot { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); }
-.method h3 { margin: 18px 0 6px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.method h3:first-child { margin-top: 0; }
-.method p, .method li { margin: 0; max-width: 62ch; }
-.method ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+/* « Méthode » : fiches courtes (titre numéroté, phrase d'accroche, puces) ; deux colonnes dès que la place le
+   permet, pour tout voir d'un coup d'œil sans défiler. Colonnes CSS : la lecture descend la colonne de gauche, et les
+   deux colonnes s'équilibrent en hauteur quelle que soit la longueur des fiches. */
+#dlg-method { width: min(1060px, calc(100% - 32px)); max-height: calc(100% - 16px); padding: 16px 22px 18px; }
+#dlg-method h2 { margin-bottom: 12px; padding-bottom: 8px; font-size: 20px; }
+#dlg-method .dlg-close { top: 10px; right: 10px; }
+.method { column-gap: 12px; }
+@media (min-width: 820px) { .method { columns: 2; } }
+.m-card { break-inside: avoid; margin: 0 0 12px; padding: 10px 14px 11px; background: var(--bg); border: 1px solid var(--line); border-left: 2px solid var(--accent); }
+.m-card:last-child { margin-bottom: 0; }
+.method h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+.m-n { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 800; }
+.m-lead { margin: 0 0 7px; font-size: 13px; line-height: 1.4; color: var(--ink); }
+.method ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.method li { position: relative; padding-left: 14px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.method li::before { content: ""; position: absolute; left: 1px; top: 0.6em; width: 5px; height: 5px; background: var(--accent); opacity: 0.7; }
+.method b { color: var(--ink); font-weight: 600; }
 .method a { color: var(--accent); text-decoration: none; }
 .method a:hover { text-decoration: underline; }
+
+/* Barre de défilement des encarts : un rail fin, un curseur à la couleur d'accent posé dessus.
+   Chrome, Edge, Safari : ::-webkit-scrollbar (ignoré par Chrome dès que scrollbar-width ou scrollbar-color est posé :
+   ces deux-là sont réservés à Firefox, plus bas). */
+dialog { --sb-rail: var(--line2); --sb-thumb: var(--accent); }
+dialog::-webkit-scrollbar { width: 14px; }
+dialog::-webkit-scrollbar-track { margin: 6px 0; background: linear-gradient(90deg, transparent 6px, var(--sb-rail) 6px, var(--sb-rail) 8px, transparent 8px); }
+dialog::-webkit-scrollbar-thumb { min-height: 48px; border: 3px solid transparent; border-radius: 7px; background-clip: padding-box;
+  background-color: var(--sb-thumb); background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 60%); }
+dialog::-webkit-scrollbar-thumb:hover { border-width: 2px; }
+dialog::-webkit-scrollbar-thumb:active { border-width: 2px; background-color: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+dialog::-webkit-scrollbar-button { display: none; height: 0; }
+@supports not selector(::-webkit-scrollbar) { dialog { scrollbar-width: auto; scrollbar-color: var(--sb-thumb) transparent; } }
+
+/* ---- éléments propres au téléphone : masqués sur grand écran */
+.dock, #ctl-close, .pk, .ctl-more { display: none; }
 
 /* ---- écrans étroits et téléphone */
 @media (max-width: 1100px) {
   .brand-sub { display: none; }
-  /* écran étroit : cartes, groupes, achats et visites ; collectionneurs et période masqués */
-  .stat:nth-child(4), .stat:nth-child(5) { display: none; }
+  /* écran étroit : cartes, groupes et achats ; collectionneurs et période masqués (visites gardées) */
+  .footbar .stat:nth-child(4), .footbar .stat:nth-child(5) { display: none; }
 }
 @media (max-width: 640px) {
-  .topbar { flex-wrap: wrap; gap: 8px; padding: calc(6px + env(safe-area-inset-top, 0px)) 12px 10px; }
-  .brand { margin-right: auto; }
-  .btn-help { padding: 0; width: 44px; height: 44px; justify-content: center; }
-  .btn-theme { width: 44px; height: 44px; }
+  /* la carte d'abord, sur tout l'écran : en haut, seuls le logo et la recherche, qui flottent sur la carte (pas de
+     bande de fond) ; pas de pied de page. Les filtres passent en bas, sous le pouce ; l'aide, la méthode, le contact
+     et le thème, en bas de la feuille des filtres. --float-h : hauteur occupée par la recherche. */
+  :root { --float-h: calc(66px + env(safe-area-inset-top, 0px)); }
+  .app { grid-template-rows: minmax(0, 1fr); }
+  .topbar { position: absolute; top: 0; left: 0; right: 0; gap: 8px; min-height: 0; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 0;
+    background: none; border: 0; pointer-events: none; }
+  .topbar > * { pointer-events: auto; }
+  .brand-sub, .brand-name, .btn-theme, .btn-help, .footbar { display: none; }
   .btn-label { display: none; }
-  .search { order: 3; width: 100%; margin-left: 0; }
-  .search-box { height: 44px; }
-  .footbar { flex-wrap: wrap; min-height: 0; padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 6px 14px; }
-  .foot-links { gap: 16px; }
-  .stats { width: 100%; }
-  .stat { flex: 1; padding: 3px 8px; min-width: 0; }
-  .stat b { font-size: 13px; }
-  .stat .cap { font-size: 9px; overflow: hidden; text-overflow: ellipsis; }
-  .indep { display: none; }
+  /* tuiles flottantes : fond du panneau, filet, ombre portée (filter : l'ombre suit le pan coupé) */
+  .brand, .search { filter: drop-shadow(0 4px 14px var(--shadow)); }
+  .brand { position: relative; width: 44px; height: 44px; justify-content: center; }
+  .brand::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sf); box-shadow: inset 0 0 0 1px var(--line2);
+    clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); }
+  .search { flex: 1; width: auto; min-width: 0; margin-left: 0; }
+  .topbar .search-box { height: 44px; background: var(--sf); box-shadow: inset 0 0 0 1px var(--line2); }
+  .topbar .search-box:focus-within { box-shadow: inset 0 0 0 1px var(--line2), inset 0 -2px 0 var(--accent); }
+  /* 16 px : sous cette taille, iOS zoome la page quand on touche un champ */
+  #q { font-size: 16px; }
   .fr { display: none; }
-  #controls { top: 12px; left: 12px; width: calc(100% - 24px); max-height: 60%; }
-  #controls.collapsed { width: auto; }
-  /* tiroir : toute la hauteur de la zone carte, décalé vers le bas par map.js (transform) ; la fiche
-     entière défile d'un bloc, sans liste qui défile à part */
-  #detail { top: 0; bottom: 0; right: 0; width: 100%; max-height: none; border-width: 1px 0 0; box-shadow: 0 -10px 30px var(--shadow);
-    transform: translateY(100%); will-change: transform; }
+  /* outils en bas à gauche, vue d'ensemble en bas à droite (le pincement remplace + et −) ; au-dessus d'une feuille
+     ouverte au cran bas (--lift), recouverts par elle plus haut */
+  .dock { display: flex; position: absolute; left: 12px; z-index: 2; gap: 2px; padding: 2px; background: var(--line); box-shadow: 0 8px 24px var(--shadow);
+    bottom: calc(12px + max(var(--lift, 0px), env(safe-area-inset-bottom, 0px))); transition: bottom 0.28s cubic-bezier(.2,.8,.2,1); }
+  .dock .btn { height: 40px; padding: 0 11px; gap: 7px; background: var(--sf); font-size: 10.5px; }
+  .dock .btn[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent); }
+  .dock svg { width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; }
+  #dock-ctl circle { fill: var(--sf); }
+  .dk-n { font-variant-numeric: tabular-nums; color: var(--accent); letter-spacing: 0; }
+  .dk-n:empty { display: none; }
+  #zoom-in, #zoom-out { display: none; }
+  /* feuilles du bas : la fiche (toute la hauteur de la zone carte) et les filtres (leur hauteur), décalées vers le bas
+     par map.js (transform). La fiche entière défile d'un bloc, sans liste qui défile à part */
+  #detail { top: var(--float-h); bottom: 0; right: 0; width: 100%; max-height: none; border-width: 1px 0 0; box-shadow: 0 -10px 30px var(--shadow);
+    transform: translateY(100%); will-change: transform; z-index: 3; }
   #detail > div:not([hidden]) { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom, 0px); touch-action: none; }
-  /* défilement natif du contenu seulement quand la fiche est en haut ; l'en-tête reste au tiroir */
-  #detail.sheet-full > div:not([hidden]) { touch-action: pan-y; }
+  /* défilement natif du contenu seulement quand la fiche est en haut ; l'en-tête reste à la feuille */
+  #detail.sheet-top > div:not([hidden]) { touch-action: pan-y; }
   #detail .hd { touch-action: none; }
   #detail .body { overflow: visible; }
   /* l'en-tête (poignée, « Fiche carte », Lien, ✕) reste en haut : le contenu défile dessous */
@@ -285,11 +364,34 @@ dialog h2 { margin: 0 0 16px; padding: 0 36px 14px 0; border-bottom: 1px solid v
   #share, #close { z-index: 2; }
   #share { top: 13px; }
   #close { top: 12px; }
-  .app.sheet-open .footbar { display: none; }
-  #detail .tk.c, #detail .tk.d { display: none; }
-  #detail::before { content: ""; position: absolute; top: 5px; left: 50%; width: 40px; height: 3px; margin-left: -20px; background: var(--line2); }
-  #detail:not([hidden]) ~ .zoom { display: none; }
-  .zoom { right: 12px; bottom: 12px; }
+  #detail .tk, #controls .tk { display: none; }
+  #detail::before, #controls::before { content: ""; position: absolute; top: 5px; left: 50%; width: 40px; height: 3px; margin-left: -20px; background: var(--line2); }
+  /* cran bas de la fiche : une ligne, rareté (ou couleur du groupe) et nom ; la toucher remonte la fiche */
+  #detail.sheet-low .hd-t, #detail.sheet-low #share { display: none; }
+  #detail.sheet-low .hd { cursor: pointer; }
+  #detail.sheet-low .pk { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: calc(100% - 52px); }
+  .pk b { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  /* filtres : feuille du bas compacte, la carte réagit au-dessus pendant qu'on coche ; raretés sur une rangée */
+  #controls { display: none; top: auto; bottom: 0; left: 0; width: 100%; max-height: 80%; border-width: 1px 0 0; z-index: 4;
+    box-shadow: 0 -10px 30px var(--shadow); padding-bottom: env(safe-area-inset-bottom, 0px); touch-action: none; }
+  .app #controls.open { display: flex; }
+  #controls .hd { height: 46px; padding-top: 6px; box-sizing: border-box; }
+  #controls.sheet-top #ctl-body { touch-action: pan-y; }
+  #controls.collapsed #ctl-body { display: block; }
+  #ctl-toggle, #ctl-sum, #color-hint, #layout-box .hint { display: none; }
+  #ctl-close { display: grid; width: 40px; height: 40px; }
+  #legend { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  #legend .rrow { grid-template-columns: 1fr; justify-items: center; gap: 5px; height: auto; padding: 8px 0 6px; background: var(--sf2); }
+  #legend .rrow .bar, #legend .rrow .box { display: none; }
+  #legend .rrow .n { text-align: center; font-size: 11.5px; }
+  #controls .ctl-more { display: flex; flex-direction: row; align-items: center; gap: 18px; padding-top: 4px; padding-bottom: 4px; }
+  .ctl-more .link { height: 40px; display: inline-flex; align-items: center; background: none; border: 0; padding: 0; cursor: pointer; color: var(--accent);
+    text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  #ctl-theme { margin-left: auto; width: 40px; height: 40px; }
+  #ctl-theme svg { width: 17px; height: 17px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+  #ctl-theme .i-sun, #ctl-theme.is-dark .i-moon { display: none; }
+  #ctl-theme.is-dark .i-sun { display: block; }
+  .zoom, #detail:not([hidden]) ~ .zoom { right: 12px; bottom: calc(12px + max(var(--lift, 0px), env(safe-area-inset-bottom, 0px))); transition: bottom 0.28s cubic-bezier(.2,.8,.2,1); }
   .zoom button { width: 44px; height: 44px; }
   ul.list li { min-height: 44px; }
   dialog { padding: 16px 18px 18px; font-size: 12.5px; }
@@ -298,4 +400,6 @@ dialog h2 { margin: 0 0 16px; padding: 0 36px 14px 0; border-bottom: 1px solid v
   .method h3 { margin-top: 12px; }
   .rrow { height: 40px; }
 }
+/* très petits écrans : outils sans libellé */
+@media (max-width: 359px) { .dk-l { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
