@@ -113,6 +113,33 @@
   // la force des liens. Il suit le zoom comme sur une carte ; vue de loin, kMin garde les points visibles.
   const radius = (n) => n.size * Math.max(cam.k, kMin);
   const visible = (i) => !hidden.has(N[i].rarity);
+  // Plaques et filtre de rareté : un groupe ou une famille sans élément visible n'a plus de plaque, qui cacherait la
+  // carte sans rien montrer ; s'il n'en reste qu'une partie, la plaque passe juste sous les éléments restants (centre,
+  // rayon r en unités, plus gros rond s) pour dire où ils sont. Recalculé quand le filtre change. (Comme BirthMap.)
+  let litKey = null, lit = null;
+  function litPlates() {
+    const k = [...hidden].sort().join();
+    if (k !== litKey) {
+      litKey = k; lit = { g: new Map(), f: new Map() };
+      const place = (members) => {
+        const v = members.filter(visible);
+        if (!v.length) return null;
+        if (v.length === members.length) return { all: true };
+        const cx = v.reduce((t, i) => t + N[i].x, 0) / v.length, cy = v.reduce((t, i) => t + N[i].y, 0) / v.length;
+        let r = 0, s = 0;
+        for (const i of v) { r = Math.max(r, Math.hypot(N[i].x - cx, N[i].y - cy)); s = Math.max(s, N[i].size); }
+        return { cx, cy, r, s };
+      };
+      for (const g of GR) { const p = place(g.members); if (p) lit.g.set(g.id, p); }
+      for (const f of FAM) { if (!f) continue; const p = place(f.members); if (p) lit.f.set(f.id, p); }
+    }
+    return lit;
+  }
+  // position d'une plaque : au cœur de la zone (x, y), ou sous les éléments restants ; décalages essayés si la place est prise
+  const plateAt = (p, x, y, step) => {
+    if (p.all) return [x, y, [0, -step, step]];
+    return [sx(p.cx), sy(p.cy) + p.r * cam.k + p.s * Math.max(cam.k, kMin) + 14, [0, step, 2 * step]];
+  };
   const local = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 
   // ---- disposition
@@ -424,22 +451,23 @@
     }
     // vue de loin : les noms des familles seulement, plus grands, les plus grandes d'abord ; si la place est prise
     // au cœur de la famille, on essaie juste au-dessus puis juste en dessous
+    const lp = litPlates();
     if (zoom < FAMILY_ZOOM && !linked) {
       for (const f of famOrder) {
-        if (f.size < FAMILY_MIN) continue;
-        const x = sx(f.cx), y = sy(f.cy);
+        if (f.size < FAMILY_MIN || !lp.f.has(f.id)) continue;
+        const [x, y, dys] = plateAt(lp.f.get(f.id), sx(f.cx), sy(f.cy), 28);
         if (x < -300 || x > W + 300 || y < -40 || y > H + 40) continue;
         const px = Math.round(2 * (12 + Math.min(3, Math.log2(f.size / FAMILY_MIN)))) / 2;
-        for (const dy of [0, -28, 28]) if (putPill(cut(f.name, 40), x, y + dy, px, famCol[f.id], { f: f.id })) break;
+        for (const dy of dys) if (putPill(cut(f.name, 40), x, y + dy, px, famCol[f.id], { f: f.id })) break;
       }
     }
     // en zoomant : noms des groupes, plaque à la couleur du groupe, les plus grands d'abord
-    const gs = (zoom < FAMILY_ZOOM && !linked) || zoom >= GROUP_LABEL_MAX ? [] : GR.filter((g) => g.size >= SMALL && (!linked || g.id === selGroup || linked.has(g.id)));
+    const gs = (zoom < FAMILY_ZOOM && !linked) || zoom >= GROUP_LABEL_MAX ? [] : GR.filter((g) => g.size >= SMALL && lp.g.has(g.id) && (!linked || g.id === selGroup || linked.has(g.id)));
     for (const g of gs) {
-      const x = sx(g.cx), y = sy(g.cy);
+      const [x, y, dys] = plateAt(lp.g.get(g.id), sx(g.cx), sy(g.cy), 24);
       if (x < -300 || x > W + 300 || y < -40 || y > H + 40) continue;
       const px = Math.round(2 * (11 + Math.min(2, 0.7 * Math.log2(g.size / SMALL)))) / 2;
-      for (const dy of [0, -24, 24]) if (putPill(cut(groupName(g), 40), x, y + dy, px, groupCol[g.id], { g: g.id })) break;
+      for (const dy of dys) if (putPill(cut(groupName(g), 40), x, y + dy, px, groupCol[g.id], { g: g.id })) break;
     }
     // de près : les noms des cartes, les plus centrales d'abord
     if (zoom >= NAME_ZOOM) {
